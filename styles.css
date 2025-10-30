@@ -1,0 +1,268 @@
+// STEP 1: ARRAY DECLARATION
+let mySongs = [
+    "Bohemian Rhapsody",
+    "Imagine",
+    "Stairway to Heaven",
+    "Hotel California",
+    "Sweet Child O' Mine"
+];
+let myArtists = [
+    "Queen",
+    "John Lennon",
+    "Led Zeppelin",
+    "Eagles",
+    "Guns N' Roses"
+];
+let genres = [
+    "Rock",
+    "Pop",
+    "Rock",
+    "Rock",
+    "Rock"
+];
+
+let favoriteSong = mySongs[0];
+let favoriteArtist = myArtists[0];
+let favoriteGenre = genres[0];
+// STEP 2: ARRAY ACCESS
+function displaySelectedSong() {
+    console.log("My favorite song is '" + favoriteSong + "' by " + favoriteArtist + " in the " + favoriteGenre + " genre.");
+}   
+let firstSong = mySongs[0];
+let secondArtist = myArtists[1];
+let thirdGenre = genres[2];
+displaySelectedSong();
+
+document.getElementById("song1").innerHTML = firstSong;
+document.getElementById("artist2").innerHTML = secondArtist;
+document.getElementById("genre3").innerHTML = thirdGenre;
+
+// STEP 3: ARRAY PROPERTIES
+let totalSongs = mySongs.length;
+let totalArtists = myArtists.length;
+let totalGenres = genres.length;
+let favoritesCount = favoriteSong.length + favoriteArtist.length + favoriteGenre.length;
+console.log("Total songs: " + totalSongs);
+console.log("Total artists: " + totalArtists);
+console.log("Total genres: " + totalGenres);
+console.log("Combined length of favorite song, artist, and genre: " + favoritesCount);  
+document.getElementById("totalSongs").innerHTML = totalSongs;
+document.getElementById("totalArtists").innerHTML = totalArtists;
+document.getElementById("totalGenres").innerHTML = totalGenres;
+document.getElementById("favoritesCount").innerHTML = favoritesCount;
+
+// STEP 4: ARRAY METHODS
+mySongs.push("Smells Like Teen Spirit");
+myArtists.push("Nirvana");
+genres.push("Grunge");  
+console.log("Updated song list: " + mySongs);
+console.log("Updated artist list: " + myArtists);
+console.log("Updated genre list: " + genres);  
+document.getElementById("updatedSongs").innerHTML = mySongs.join(", ");
+document.getElementById("updatedArtists").innerHTML = myArtists.join(", ");
+document.getElementById("updatedGenres").innerHTML = genres.join(", ");         
+mySongs.pop();
+myArtists.pop();
+genres.pop();  
+console.log("After removing last song: " + mySongs);
+console.log("After removing last artist: " + myArtists);
+console.log("After removing last genre: " + genres);  
+document.getElementById("afterPopSongs").innerHTML = mySongs.join(", ");
+document.getElementById("afterPopArtists").innerHTML = myArtists.join(", ");
+document.getElementById("afterPopGenres").innerHTML = genres.join(", ");
+mySongs.shift();
+myArtists.shift();
+genres.shift();  
+console.log("After removing first song: " + mySongs);
+console.log("After removing first artist: " + myArtists);
+console.log("After removing first genre: " + genres);  
+document.getElementById("afterShiftSongs").innerHTML = mySongs.join(", ");
+document.getElementById("afterShiftArtists").innerHTML = myArtists.join(", ");
+document.getElementById("afterShiftGenres").innerHTML = genres.join(", ");
+mySongs.unshift("Billie Jean");
+myArtists.unshift("Michael Jackson");
+genres.unshift("Pop");
+console.log("After adding new first song: " + mySongs);
+console.log("After adding new first artist: " + myArtists);
+console.log("After adding new first genre: " + genres);  
+document.getElementById("afterUnshiftSongs").innerHTML = mySongs.join(", ");
+document.getElementById("afterUnshiftArtists").innerHTML = myArtists.join(", ");
+document.getElementById("afterUnshiftGenres").innerHTML = genres.join(", ");
+let songIndex = mySongs.indexOf("Hotel California");
+let artistIndex = myArtists.indexOf("Eagles");
+let genreIndex = genres.indexOf("Rock");  
+console.log("Index of 'Hotel California': " + songIndex);
+console.log("Index of 'Eagles': " + artistIndex);
+console.log("Index of 'Rock': " + genreIndex);      
+document.getElementById("songIndex").innerHTML = songIndex;
+document.getElementById("artistIndex").innerHTML = artistIndex;
+document.getElementById("genreIndex").innerHTML = genreIndex;
+// STEP 5: MULTI-DIMENSIONAL ARRAYS
+let musicCollection = [
+    ["Bohemian Rhapsody", "Queen", "Rock"],
+    ["Imagine", "John Lennon", "Pop"],
+    ["Stairway to Heaven", "Led Zeppelin", "Rock"], 
+    ["Hotel California", "Eagles", "Rock"],
+    ["Sweet Child O' Mine", "Guns N' Roses", "Rock"]
+];
+function displayMusicCollection() {
+    for (let i = 0; i < musicCollection.length; i++) {
+        console.log("Song: " + musicCollection[i][0] + ", Artist: "
+            + musicCollection[i][1] + ", Genre: " + musicCollection[i][2]);
+    }
+}
+displayMusicCollection();
+document.getElementById("musicCollection").innerHTML = musicCollection.map(item => "Song: " + item[0] + ", Artist: " + item[1] + ", Genre
+    + item[2]).join("<br>");;
+
+// STEP 6: ARRAY ITERATION
+console.log("Iterating through songs:");
+mySongs.forEach(function(song) {
+    console.log(song);
+});
+console.log("Iterating through artists:");
+myArtists.forEach(function(artist) {
+    console.log(artist);
+});
+console.log("Iterating through genres:");   
+genres.forEach(function(genre) {
+    console.log(genre);
+});
+document.getElementById("iteratedSongs").innerHTML = mySongs.join("<br>");
+document.getElementById("iteratedArtists").innerHTML = myArtists.join("<br>");
+document.getElementById("iteratedGenres").innerHTML = genres.join("<br>");  
+// STEP 7: ARRAY SEARCHING
+function findSong(songName) {
+    return mySongs.includes(songName);
+}
+function findArtist(artistName) {
+    return myArtists.includes(artistName);
+}
+function findGenre(genreName) {
+    return genres.includes(genreName);
+}
+let searchSong = "Imagine";
+let searchArtist = "Eagles";    
+let searchGenre = "Jazz";
+console.log("Is '" + searchSong + "' in my songs? " + findSong(searchSong));
+console.log("Is '" + searchArtist + "' in my artists? " + findArtist(searchArtist));
+console.log("Is '" + searchGenre + "' in my genres? " + find
+Genre(searchGenre));  
+document.getElementById("searchSongResult").innerHTML = findSong(searchSong);
+document.getElementById("searchArtistResult").innerHTML = findArtist(searchArtist);
+document.getElementById("searchGenreResult").innerHTML = findGenre(searchGenre);
+// STEP 8: ARRAY DESTRUCTURING
+let [firstFavSong, secondFavSong, thirdFavSong] = mySongs;
+let [firstFavArtist, secondFavArtist, thirdFavArtist] = myArtists;
+let [firstFavGenre, secondFavGenre, thirdFavGenre] = genres;
+console.log("My top 3 favorite songs: " + firstFavSong + ", " + secondFavSong + ", " + thirdFavSong);
+console.log("My top 3 favorite artists: " + firstFavArtist + ", " + secondFavArtist + ", " + thirdFavArtist
+);
+console.log("My top 3 favorite genres: " + firstFavGenre + ", " +
+
+    secondFavGenre + ", " + thirdFavGenre); 
+document.getElementById("topSongs").innerHTML = firstFavSong + ", " + secondFavSong + ", " + thirdFavSong;
+document.getElementById("topArtists").innerHTML = firstFavArtist + ", " + secondFavArtist + ", " + thirdFavArtist;
+document.getElementById("topGenres").innerHTML = firstFavGenre + ", " +
+    secondFavGenre + ", " + thirdFavGenre;
+// STEP 9: ARRAY SORTING AND REVERSING
+mySongs.sort();
+myArtists.sort();
+genres.sort();  
+console.log("Sorted songs: " + mySongs);
+console.log("Sorted artists: " + myArtists);
+console.log("Sorted genres: " + genres);  
+document.getElementById("sortedSongs").innerHTML = mySongs.join(", ");
+document.getElementById("sortedArtists").innerHTML = myArtists.join(", ");
+document.getElementById("sortedGenres").innerHTML = genres.join(", ");
+mySongs.reverse();
+myArtists.reverse();
+genres.reverse();  
+console.log("Reversed songs: " + mySongs);
+console.log("Reversed artists: " + myArtists);
+console.log("Reversed genres: " + genres);  
+document.getElementById("reversedSongs").innerHTML = mySongs.join(", ");
+document.getElementById("reversedArtists").innerHTML = myArtists.join(", ");
+document.getElementById("reversedGenres").innerHTML = genres.join(", ");
+// STEP 10: ARRAY CONCATENATION AND SLICING
+let allSongsAndArtists = mySongs.concat(myArtists);
+console.log("All songs and artists: " + allSongsAndArtists);    
+document.getElementById("allSongsAndArtists").innerHTML = allSongsAndArtists.join(", ");
+let someSongs = mySongs.slice(1, 4);
+let someArtists = myArtists.slice(0, 3);
+let someGenres = genres.slice(2, 5);
+console.log("Some songs: " + someSongs);
+console.log("Some artists: " + someArtists);
+console.log("Some genres: " + someGenres);  
+document.getElementById("someSongs").innerHTML = someSongs.join(", ");
+document.getElementById("someArtists").innerHTML = someArtists.join(", ");  
+document.getElementById("someGenres").innerHTML = someGenres.join(", ");
+// STEP 11: ARRAY FILTERING AND MAPPING
+let rockSongs = mySongs.filter(function(song, index) {
+    return genres[index] === "Rock";        
+});
+console.log("Rock songs: " + rockSongs);  
+document.getElementById("rockSongs").innerHTML = rockSongs.join(", ");
+let songDetails = mySongs.map(function(song, index) {
+
+    return song + " by " + myArtists[index] + " (" + genres[index] + ")";
+});
+console.log("Song details: " + songDetails);  
+document.getElementById("songDetails").innerHTML = songDetails.join("<br>");
+// STEP 12: ARRAY REDUCING
+let totalCharacters = mySongs.reduce(function(total, song) {
+    return total + song.length;
+}, 0);
+console.log("Total characters in all song titles: " + totalCharacters);  
+document.getElementById("totalCharacters").innerHTML = totalCharacters; 
+// STEP 13: SPREAD OPERATOR WITH ARRAYS
+let moreSongs = ["Purple Rain", "Like a Rolling Stone"];
+let moreArtists = ["Prince", "Bob Dylan"];
+let moreGenres = ["Pop", "Folk Rock"];      
+let combinedSongs = [...mySongs, ...moreSongs];
+let combinedArtists = [...myArtists, ...moreArtists];
+let combinedGenres = [...genres, ...moreGenres];  
+console.log("Combined songs: " + combinedSongs);
+console.log("Combined artists: " + combinedArtists);
+console.log("Combined genres: " + combinedGenres);  
+document.getElementById("combinedSongs").innerHTML = combinedSongs.join(", ");
+document.getElementById("combinedArtists").innerHTML = combinedArtists.join(", ");
+document.getElementById("combinedGenres").innerHTML = combinedGenres.join(", ");
+// STEP 14: ARRAY FROM METHOD
+let songString = "Hey Jude, Let It Be, Yesterday";
+let artistString = "The Beatles, The Beatles, The Beatles";         
+let genreString = "Rock, Rock, Rock";
+let songArray = Array.from(songString.split(", "));
+let artistArray = Array.from(artistString.split(", "));
+let genreArray = Array.from(genreString.split(", "));  
+console.log("Song array from string: " + songArray);
+console.log("Artist array from string: " + artistArray);
+console.log("Genre array from string: " + genreArray);  
+document.getElementById("songArrayFromString").innerHTML = songArray.join(", ");
+document.getElementById("artistArrayFromString").innerHTML = artistArray.join(", ");    
+document.getElementById("genreArrayFromString").innerHTML = genreArray.join(", ");
+
+HELPER FUNCTIONS
+function logArray(title, array) {
+    console.log(title + ": " + array.join(", "));
+}   
+function updateHTMLElement(id, content) {
+    document.getElementById(id).innerHTML = content;
+}       
+function displayMusicCollection() {
+    let collectionHTML = musicCollection.map(item => "Song: " + item[0] + ", Artist: " + item[1] + ", Genre: " + item[2]).join("<br>");
+    document.getElementById("musicCollection").innerHTML = collectionHTML;
+}
+
+//TESTING
+function testArrayFunctions() {
+    console.log("Testing array functions...");
+    displaySelectedSong();
+    displayMusicCollection();
+    logArray("Updated Songs", mySongs);
+    logArray("Updated Artists", myArtists);
+    logArray("Updated Genres", genres);
+}
+testArrayFunctions();
+
+
